@@ -1,0 +1,44 @@
+# Input Configuration for Delivery Problem V1.1
+
+# --- General Settings ---
+GRID_SIZE_X: 100
+GRID_SIZE_Y: 100
+
+# --- Vehicle Configuration ---
+NUM_VEHICLES: 4
+# Vehicle Capacities (kg)
+80.0
+90.0
+70.0
+85.0
+
+# --- Package Configuration ---
+NUM_PACKAGES: 20
+# Package Details - One package per line
+# Format: ID  Dest_X  Dest_Y  Weight  Priority
+1   10.0   10.0   35.0   1
+2   20.0   20.0   40.0   2
+3   30.0   30.0   45.0   3
+4   40.0   40.0   50.0   4
+5   50.0   50.0   55.0   5
+6   60.0   60.0   60.0   1
+7   70.0   70.0   65.0   2
+8   80.0   80.0   70.0   3
+9   90.0   90.0   75.0   4
+10  15.0   85.0   80.0   5
+11  25.0   75.0   85.0   1
+12  35.0   65.0   90.0   2
+13  45.0   55.0   95.0   3
+14  55.0   45.0   100.0  4
+15  65.0   35.0   105.0  5
+16  75.0   25.0   110.0  1
+17  85.0   15.0   115.0  2
+18  95.0   5.0    120.0  3
+19  5.0    95.0   125.0  4
+20  15.0   85.0   130.0  5
+
+# Note: This test case is designed to be challenging because:
+# 1. Packages 18, 19, and 20 exceed all vehicle capacities (120kg, 125kg, 130kg)
+# 2. The remaining packages are distributed to test route optimization
+# 3. Priorities are balanced to test priority handling
+# 4. Locations are spread out to test distance optimization

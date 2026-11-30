@@ -1,0 +1,12 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+*.svg text eol=lf
+*.html text eol=lf
+# Preserve historical bytes, including original whitespace; new code is checked normally.
+docs/original/delivery_optimizer_original.py -text -whitespace
+docs/original/delivery_config.txt -text -whitespace
+docs/original/extra-test-cases.txt -text -whitespace

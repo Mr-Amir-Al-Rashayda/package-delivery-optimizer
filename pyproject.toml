@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "package-delivery-optimizer"
+version = "1.0.0"
+description = "Capacity-safe package routing with simulated annealing, genetic search, and an offline route viewer"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Amir Al-Rashayda"}, {name = "Mahmoud Zabade"}]
+dependencies = []
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Artificial Intelligence", "Operating System :: OS Independent"]
+
+[project.scripts]
+delivery-optimizer = "delivery_optimizer.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/Mr-Amir-Al-Rashayda/package-delivery-optimizer"
+
+[tool.setuptools.packages.find]
+include = ["delivery_optimizer*"]

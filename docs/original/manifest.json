@@ -1,0 +1,32 @@
+[
+  {
+    "original_filename": "ENCS3340_Project.pdf",
+    "archived_path": "docs/original/assignment.pdf",
+    "sha256": "dc16ef56432929fc11630f22a3a5e703dd49206d38a9e3755b31768b12e59595"
+  },
+  {
+    "original_filename": "Optimization Strategies for Local Package Delivery Operations_1222596_1222936.pdf",
+    "archived_path": "docs/original/report.pdf",
+    "sha256": "cbbc5cdd35b413745a06fea65314038cb38d34e399d25b694a2d6b3773b9b431"
+  },
+  {
+    "original_filename": "Optimization Strategies for Local Package Delivery Operations_1222596_1222936.py",
+    "archived_path": "docs/original/delivery_optimizer_original.py",
+    "sha256": "307b1d0350e766ae7dd1821f690b7ba18848d90078e89fcd05e07a165332e4d5"
+  },
+  {
+    "original_filename": "Test+Case.docx",
+    "archived_path": "docs/original/test-cases.docx",
+    "sha256": "07c627526674d1051ff364ddd18bbbf2a074ee25d9a31be95a60fa252566210d"
+  },
+  {
+    "original_filename": "Test Cases Extra.txt",
+    "archived_path": "docs/original/extra-test-cases.txt",
+    "sha256": "b909396279618baf5cfa0f57df13abd6cf6d3d497788cec02349b0a1d9ba617d"
+  },
+  {
+    "original_filename": "delivery_config.txt",
+    "archived_path": "docs/original/delivery_config.txt",
+    "sha256": "815a76aeb011a6dc36f5b795829e8a0392df6fb4932f36b9d41db3b620c0dacb"
+  }
+]

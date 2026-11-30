@@ -1,0 +1,31 @@
+# Input Configuration for Delivery Problem V1.1
+
+# --- General Settings ---
+GRID_SIZE_X: 100
+GRID_SIZE_Y: 100
+# Shop Location is fixed at (0,0)
+
+# --- Vehicle Configuration ---
+# Number of vehicles available
+NUM_VEHICLES: 4
+# Vehicle Capacities (kg) - One capacity value per line, listed in order (Vehicle 1, Vehicle 2, ...)
+60.0
+80.0
+50.0
+100.0
+
+# --- Package Configuration ---
+# Total number of packages
+NUM_PACKAGES: 10
+# Package Details - One package per line
+# Format: ID  Dest_X (km)  Dest_Y (km)  Weight (kg)  Priority (1=High, 5=Low)
+1   25.50   75.10   10.5  1
+2   80.00   15.25   8.0   3
+3   45.90   45.90   15.0  2
+4   10.10   90.80   5.5   1
+5   92.30   60.40   12.8  4
+6   5.50    5.50    20.0  5
+7   50.00   95.00   7.2   2
+8   70.70   30.30   9.9   3
+9   33.00   66.00   11.0  1
+10  88.80   88.80   6.5   4

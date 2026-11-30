@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "software_version": "1.0.0",
+  "config": "demo.txt",
+  "depot": [
+    0,
+    0
+  ],
+  "grid_km": [
+    100.0,
+    100.0
+  ],
+  "packages": [
+    {
+      "id": 1,
+      "x": 25.5,
+      "y": 75.1,
+      "weight": 10.5,
+      "priority": 1
+    },
+    {
+      "id": 2,
+      "x": 80.0,
+      "y": 15.25,
+      "weight": 8.0,
+      "priority": 3
+    },
+    {
+      "id": 3,
+      "x": 45.9,
+      "y": 45.9,
+      "weight": 15.0,
+      "priority": 2
+    },
+    {
+      "id": 4,
+      "x": 10.1,
+      "y": 90.8,
+      "weight": 5.5,
+      "priority": 1
+    },
+    {
+      "id": 5,
+      "x": 92.3,
+      "y": 60.4,
+      "weight": 12.8,
+      "priority": 4
+    },
+    {
+      "id": 6,
+      "x": 5.5,
+      "y": 5.5,
+      "weight": 20.0,
+      "priority": 5
+    },
+    {
+      "id": 7,
+      "x": 50.0,
+      "y": 95.0,
+      "weight": 7.2,
+      "priority": 2
+    },
+    {
+      "id": 8,
+      "x": 70.7,
+      "y": 30.3,
+      "weight": 9.9,
+      "priority": 3
+    },
+    {
+      "id": 9,
+      "x": 33.0,
+      "y": 66.0,
+      "weight": 11.0,
+      "priority": 1
+    },
+    {
+      "id": 10,
+      "x": 88.8,
+      "y": 88.8,
+      "weight": 6.5,
+      "priority": 4
+    }
+  ],
+  "results": [
+    {
+      "algorithm": "sa",
+      "seed": 42,
+      "parameters": {
+        "initial_temperature": 1000,
+        "cooling_rate": 0.95,
+        "stopping_temperature": 1,
+        "iterations_per_temperature": 100
+      },
+      "status": "complete",
+      "optimality": "not_proven",
+      "distance_km": 382.34452326255655,
+      "priority_inversions": 7,
+      "priority_weight": 1.0,
+      "objective": 389.34452326255655,
+      "unassigned": [],
+      "diagnostics": [],
+      "duration_seconds": 0.3436316999996052,
+      "evaluations": 13508,
+      "vehicles_used": 2,
+      "routes": [
+        {
+          "vehicle": 1,
+          "capacity_kg": 60.0,
+          "load_kg": 20.0,
+          "package_ids": [
+            6
+          ],
+          "distance_km": 15.556349186104045
+        },
+        {
+          "vehicle": 2,
+          "capacity_kg": 80.0,
+          "load_kg": 0.0,
+          "package_ids": [],
+          "distance_km": 0.0
+        },
+        {
+          "vehicle": 3,
+          "capacity_kg": 50.0,
+          "load_kg": 0.0,
+          "package_ids": [],
+          "distance_km": 0.0
+        },
+        {
+          "vehicle": 4,
+          "capacity_kg": 100.0,
+          "load_kg": 86.4,
+          "package_ids": [
+            3,
+            9,
+            1,
+            4,
+            7,
+            10,
+            5,
+            8,
+            2
+          ],
+          "distance_km": 366.7881740764525
+        }
+      ]
+    },
+    {
+      "algorithm": "ga",
+      "seed": 42,
+      "parameters": {
+        "population_size": 60,
+        "generations": 500,
+        "mutation_rate": 0.05
+      },
+      "status": "complete",
+      "optimality": "not_proven",
+      "distance_km": 382.34452326255655,
+      "priority_inversions": 7,
+      "priority_weight": 1.0,
+      "objective": 389.34452326255655,
+      "unassigned": [],
+      "diagnostics": [],
+      "duration_seconds": 2.3784927999986394,
+      "evaluations": 30000,
+      "vehicles_used": 2,
+      "routes": [
+        {
+          "vehicle": 1,
+          "capacity_kg": 60.0,
+          "load_kg": 20.0,
+          "package_ids": [
+            6
+          ],
+          "distance_km": 15.556349186104045
+        },
+        {
+          "vehicle": 2,
+          "capacity_kg": 80.0,
+          "load_kg": 0.0,
+          "package_ids": [],
+          "distance_km": 0.0
+        },
+        {
+          "vehicle": 3,
+          "capacity_kg": 50.0,
+          "load_kg": 0.0,
+          "package_ids": [],
+          "distance_km": 0.0
+        },
+        {
+          "vehicle": 4,
+          "capacity_kg": 100.0,
+          "load_kg": 86.4,
+          "package_ids": [
+            3,
+            9,
+            1,
+            4,
+            7,
+            10,
+            5,
+            8,
+            2
+          ],
+          "distance_km": 366.7881740764525
+        }
+      ]
+    }
+  ]
+}
