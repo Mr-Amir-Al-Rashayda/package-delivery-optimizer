@@ -69,8 +69,24 @@ def render_svg(problem: Problem, result: dict, chart_id: str = "route-chart") ->
     return "\n".join(svg)
 
 
-def render_html(problem: Problem, results: list[dict]) -> str:
+def render_html(problem: Problem, results: list[dict], *, comparison: list[dict] | None = None) -> str:
     sections = []
+    if comparison is not None:
+        summary_rows = []
+        for row in comparison:
+            distance = row["complete_distance_km"]
+            objective = row["complete_objective"]
+            def show(stats):
+                return f"{stats['min']:.2f} / {stats['median']:.2f} / {stats['max']:.2f}" if stats else "N/A: no complete runs"
+            summary_rows.append(f"<tr><th scope='row'>{escape(row['algorithm'].upper())}</th>"
+                                f"<td>{row['complete_runs']}/{row['runs']} ({row['completion_rate']:.0%})</td>"
+                                f"<td>{row['incomplete_runs']}</td><td>{show(distance)}</td><td>{show(objective)}</td></tr>")
+        sections.append('<section id="comparison"><h2>Seed comparison</h2>'
+                        '<p>All seeds use identical algorithm settings. Distance and objective statistics include complete deliveries only. '
+                        'Partial schedules are counted separately; lower partial distance does not mean better full delivery.</p>'
+                        '<div class="scroll"><table><thead><tr><th>Algorithm</th><th>Complete / total</th><th>Incomplete</th>'
+                        '<th>Complete distance km: min / median / max</th><th>Complete objective: min / median / max</th>'
+                        '</tr></thead><tbody>' + ''.join(summary_rows) + '</tbody></table></div></section>')
     for index, result in enumerate(results):
         controls = []
         rows = []
@@ -82,7 +98,7 @@ def render_html(problem: Problem, results: list[dict]) -> str:
                         f'<td>{route["distance_km"]:.2f}</td><td>{"Depot → " + sequence + " → Depot" if sequence else "Unused"}</td></tr>')
         diagnostics = "".join(f'<li>{escape(message)}</li>' for message in result["diagnostics"])
         unassigned = ", ".join(map(str, result["unassigned"])) or "None"
-        sections.append(f'<section id="result-{index}"><h2>{result["algorithm"].upper()} · {result["status"]}</h2>'
+        sections.append(f'<section id="result-{index}"><h2>{result["algorithm"].upper()} · seed {escape(str(result["seed"]))} · {result["status"]}</h2>'
                         f'<p>Search time: {result["duration_seconds"]:.3f} seconds · '
                         f'{result["evaluations"]:,} candidate evaluations · objective {result["objective"]:.2f}</p>'
                         f'{render_svg(problem, result, f"chart-{index}")}<div class="controls">{"".join(controls)}</div>'

@@ -49,6 +49,16 @@ python -m delivery_optimizer --help
 
 Smaller iteration/population values are useful for tests and smoke checks; they deviate from the assignment's experimental settings. Both solvers reject invalid schedules and cap requested search work at 5,000,000 candidate attempts/individuals.
 
+## Compare seeds, not just one lucky run
+
+```bash
+python -m delivery_optimizer examples/demo.txt --algorithm both --seeds 1 2 3 4 5 --output results/comparison.json --html results/comparison.html
+```
+
+This runs both algorithms for each requested seed using identical settings. The JSON and offline HTML show completion rate and min/median/max distance and objective **for complete assignments only**, plus separate incomplete-run and missing-package counts. Every individual route, seed, setting and elapsed time is retained. A partial delivery's short route is never treated as a competitive full-delivery result. If no run completes, aggregate distance/objective are `null` (shown as N/A in HTML).
+
+Use 1–20 distinct seeds; `--seeds` and `--seed` are mutually exclusive. Runtime grows with the number of seeds. The same exit-code policy applies: exit 2 if any run is incomplete, with results still saved. Seed comparisons describe the chosen scenario and settings; they do not prove optimality or broad algorithm superiority.
+
 ## What the solver guarantees
 
 - Vehicle identities stay fixed even when a vehicle is unused. Each route is checked against **that vehicle's capacity**.
