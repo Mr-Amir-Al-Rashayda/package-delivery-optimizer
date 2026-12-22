@@ -105,6 +105,30 @@ class EvaluationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "route slot"):
             self.ev.evaluate([[1, 2]])
 
+    def test_decimal_weights_can_fill_a_vehicle_exactly(self):
+        config = BASE.replace("NUM_VEHICLES: 2\n10\n100", "NUM_VEHICLES: 1\n0.3")
+        problem = parse_config(config.replace("3 4 8", "3 4 0.1").replace("6 8 30", "6 8 0.2"))
+        self.assertEqual(problem.diagnostics(), [])
+        self.assertEqual(Evaluator(problem).evaluate([[1, 2]]).loads, (0.3,))
+        for algorithm in ("sa", "ga"):
+            with self.subTest(algorithm=algorithm):
+                result = quick(problem, algorithm)
+                self.assertEqual(result["status"], "complete")
+                self.assertEqual(result["routes"][0]["load_kg"], 0.3)
+
+    def test_a_tiny_decimal_overload_remains_infeasible(self):
+        problem = Problem(10, 10, (0.3,), (
+            Package(1, 1, 0, 0.3, 1), Package(2, 2, 0, 1e-20, 5),
+        ))
+        self.assertIn("Total package weight exceeds total fleet capacity", problem.diagnostics()[0])
+        evaluator = Evaluator(problem)
+        with self.assertRaisesRegex(ValueError, "exceeds its capacity"):
+            evaluator.evaluate([[1, 2]])
+        self.assertFalse(evaluator.insert([[1]], 2))
+        for algorithm in ("sa", "ga"):
+            with self.subTest(algorithm=algorithm):
+                self.assertEqual(quick(problem, algorithm)["status"], "incomplete")
+
     def test_priority_direction_is_correct_and_soft(self):
         good = self.ev.evaluate([[], [1, 2]])
         reverse = self.ev.evaluate([[], [2, 1]])

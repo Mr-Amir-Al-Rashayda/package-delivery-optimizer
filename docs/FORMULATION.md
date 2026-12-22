@@ -4,7 +4,7 @@
 
 A package has a unique positive ID, a 2D destination in km, weight in kg, and integer priority 1–5 (1 is most urgent). A fleet contains indexed vehicles with potentially different capacities. Each vehicle makes at most one trip from the depot `(0, 0)` and back.
 
-A solution is a list with exactly one route slot per physical vehicle. Slot `i` always uses capacity `i`, including when the slot is empty. Assigned IDs must exist and occur at most once across the fleet. Total weight on each route must not exceed that vehicle's capacity. These are enforced by search operators and independently rechecked by the evaluator; invalid route structures raise an error rather than receiving a finite penalty.
+A solution is a list with exactly one route slot per physical vehicle. Slot `i` always uses capacity `i`, including when the slot is empty. Assigned IDs must exist and occur at most once across the fleet. Total weight on each route must not exceed that vehicle's capacity. Capacity checks and feasibility diagnostics sum the decimal representations of the parsed weights in exact integer units, so 0.1 kg plus 0.2 kg fits a 0.3 kg vehicle while a genuine overload is rejected. Route loads are reported as numeric kilograms. The constraints are enforced by search operators and independently rechecked by the evaluator; invalid route structures raise an error rather than receiving a finite penalty.
 
 Every package must be assigned for a **complete** result. The solvers can return partial schedules, explicitly labeled **incomplete**, when demand is impossible or their heuristic search fails to find a full assignment. Missing assignments are a coverage failure, not a soft substitute for a complete delivery.
 

@@ -31,6 +31,7 @@ class Evaluator:
         number(priority_weight, "Priority weight", allow_zero=True)
         self.problem = problem
         self.packages = problem.by_id
+        self.capacities, self.weights, self.weight_unit = problem.weight_units
         self.priority_weight = priority_weight
         points = {0: (0.0, 0.0), **{p.id: (p.x, p.y) for p in problem.packages}}
         self.distances = {(a, b): math.dist(pa, pb)
@@ -56,6 +57,9 @@ class Evaluator:
             previous = pid
         return distance + self.distances[previous, 0], inversions
 
+    def _route_weight(self, route: list[int]) -> int:
+        return sum(self.weights[pid] for pid in route)
+
     def evaluate(self, routes: Routes) -> Evaluation:
         if len(routes) != len(self.problem.capacities):
             raise ValueError("Exactly one route slot per vehicle is required, including empty slots")
@@ -70,10 +74,10 @@ class Evaluator:
                 if pid in seen:
                     raise ValueError(f"Duplicate package ID: {pid}")
                 seen.add(pid)
-            load = math.fsum(self.packages[pid].weight for pid in route)
-            if load > self.problem.capacities[i]:
+            load = self._route_weight(route)
+            if load > self.capacities[i]:
                 raise ValueError(f"Vehicle {i + 1} exceeds its capacity")
-            loads.append(load)
+            loads.append(load / self.weight_unit)
             distance, inversions = self.route_cost(route)
             total_distance += distance
             total_inversions += inversions
@@ -90,9 +94,9 @@ class Evaluator:
 
     def insert(self, routes: Routes, pid: int) -> bool:
         best = None
-        p = self.packages[pid]
+        weight = self.weights[pid]
         for i, route in enumerate(routes):
-            if math.fsum([*(self.packages[x].weight for x in route), p.weight]) > self.problem.capacities[i]:
+            if self._route_weight(route) + weight > self.capacities[i]:
                 continue
             distance, inv = self.route_cost(route)
             old = distance + self.priority_weight * inv
@@ -134,14 +138,14 @@ class Evaluator:
         if action == 0:  # Relocate, including unused physical vehicles.
             pid = routes[i].pop(j)
             target = rng.randrange(len(routes))
-            if math.fsum([*(self.packages[x].weight for x in routes[target]), self.packages[pid].weight]) <= self.problem.capacities[target]:
+            if self._route_weight(routes[target]) + self.weights[pid] <= self.capacities[target]:
                 routes[target].insert(rng.randrange(len(routes[target]) + 1), pid)
             else:
                 routes = [r[:] for r in original]
         elif action == 1:  # Swap; same-vehicle swaps cannot change load.
             k, m = rng.choice(occupied)
             routes[i][j], routes[k][m] = routes[k][m], routes[i][j]
-            if any(math.fsum(self.packages[x].weight for x in r) > self.problem.capacities[v]
+            if any(self._route_weight(r) > self.capacities[v]
                    for v, r in enumerate(routes)):
                 routes = [r[:] for r in original]
         elif action == 2:

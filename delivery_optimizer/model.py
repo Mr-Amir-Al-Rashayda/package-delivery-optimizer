@@ -1,5 +1,7 @@
 """Validated problem data and strict, comment-independent legacy input parsing."""
 from dataclasses import dataclass
+from decimal import Decimal
+from functools import cached_property
 from pathlib import Path
 import math
 
@@ -49,11 +51,24 @@ class Problem:
     def by_id(self) -> dict[int, Package]:
         return {p.id: p for p in self.packages}
 
+    @cached_property
+    def weight_units(self) -> tuple[tuple[int, ...], dict[int, int], int]:
+        """Express decimal weights and capacities in a common exact integer unit."""
+        capacities = [Decimal(str(value)).as_integer_ratio() for value in self.capacities]
+        weights = {p.id: Decimal(str(p.weight)).as_integer_ratio() for p in self.packages}
+        unit = math.lcm(*(denominator for _, denominator in (*capacities, *weights.values())))
+        return (tuple(numerator * (unit // denominator) for numerator, denominator in capacities),
+                {pid: numerator * (unit // denominator)
+                 for pid, (numerator, denominator) in weights.items()},
+                unit)
+
     def diagnostics(self) -> list[str]:
+        capacities, weights, _ = self.weight_units
         messages = []
-        if math.fsum(p.weight for p in self.packages) > math.fsum(self.capacities):
+        if sum(weights.values()) > sum(capacities):
             messages.append("Total package weight exceeds total fleet capacity: full delivery is impossible.")
-        too_heavy = [p.id for p in self.packages if p.weight > max(self.capacities)]
+        largest_capacity = max(capacities)
+        too_heavy = [pid for pid, weight in weights.items() if weight > largest_capacity]
         if too_heavy:
             messages.append(f"Packages exceeding every vehicle capacity: {too_heavy}.")
         return messages
